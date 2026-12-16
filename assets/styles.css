@@ -1181,10 +1181,31 @@ body:has(> #root > .artifact-card) > #root { padding: 0px; }
   .file-group { margin-bottom: 26px; }
 }
 .octo-tile { text-decoration: none; color: inherit; }
-/* the grid is the page; a tile opens its own section, the way the approved page behaves.
-   every product and price stays in the document for search. */
-main .octo-section { display: none; }
-main .octo-section:target { display: block; }
-main:has(.octo-section:target) .octo-grid { display: none; }
-main .octo-detail-close { text-decoration: none; }
-main .octo-detail-back { display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
+/* category bar */
+.octo-cats { display: flex; gap: 6px; margin: 0 0 18px; padding: 5px; border: 1px solid var(--ds-hairline); border-radius: 999px; background: var(--ds-bg1); }
+.octo-cat { flex: 1 1 0; min-width: 0; padding: 9px 6px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; color: var(--ds-ink-2); white-space: nowrap; }
+.octo-cat[aria-current="true"] { background: var(--ds-ink); color: var(--ds-bg1); }
+.octo-cat:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 2px; }
+
+/* one category at a time; every tile and product stays in the document */
+.octo-catpanel { display: none; }
+html:not([data-view]) .octo-catpanel[data-cat="weplay"] { display: block; }
+html[data-view="cats"][data-cat="weplay"] .octo-catpanel[data-cat="weplay"],
+html[data-view="cats"][data-cat="pubg"] .octo-catpanel[data-cat="pubg"],
+html[data-view="cats"][data-cat="tribes"] .octo-catpanel[data-cat="tribes"],
+html[data-view="cats"][data-cat="accounts"] .octo-catpanel[data-cat="accounts"] { display: block; }
+
+.octo-soon { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 220px; padding: 28px 20px; border: 1px dashed var(--ds-hairline); border-radius: var(--ds-radius); background: var(--ds-bg1); text-align: center; }
+.octo-soon-title { margin: 0; font-family: var(--ds-font-text); font-size: 22px; font-weight: 700; color: var(--ds-ink); }
+.octo-soon-note { margin: 0; font-size: 14px; color: var(--ds-ink-2); }
+
+/* a tile opens its own section */
+.octo-section { display: none; }
+.octo-section:target { display: block; }
+.octo-detail-close { text-decoration: none; }
+.octo-detail-back { display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
+
+@media (max-width: 420px) {
+  .octo-cat { font-size: 12px; padding: 8px 4px; }
+  .octo-cats { gap: 4px; padding: 4px; }
+}
