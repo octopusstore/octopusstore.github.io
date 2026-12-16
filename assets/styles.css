@@ -1199,6 +1199,13 @@ html[data-view="cats"][data-cat="accounts"] .octo-catpanel[data-cat="accounts"] 
 .octo-soon-title { margin: 0; font-family: var(--ds-font-text); font-size: 22px; font-weight: 700; color: var(--ds-ink); }
 .octo-soon-note { margin: 0; font-size: 14px; color: var(--ds-ink-2); }
 
+/* PUBG tiers: typographic tiles, no artwork yet */
+.octo-tile-static { cursor: default; }
+.octo-tile-static:active .octo-tile-cover { transform: none; }
+.octo-uc { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 10px; }
+.octo-uc-num { font-family: var(--file-font-display); font-size: 34px; font-weight: 700; line-height: 1.05; color: rgb(247, 249, 255); letter-spacing: 0.5px; text-shadow: rgba(3, 4, 10, 0.95) 0px 1px 3px, rgba(3, 4, 10, 0.95) 0px 0px 14px; }
+.octo-uc-unit { font-family: var(--ds-font-text); font-size: 11px; font-weight: 700; letter-spacing: 3px; color: rgba(247, 249, 255, 0.7); }
+
 /* a tile opens its own section */
 .octo-section { display: none; }
 .octo-section:target { display: block; }
