@@ -1181,3 +1181,10 @@ body:has(> #root > .artifact-card) > #root { padding: 0px; }
   .file-group { margin-bottom: 26px; }
 }
 .octo-tile { text-decoration: none; color: inherit; }
+/* the grid is the page; a tile opens its own section, the way the approved page behaves.
+   every product and price stays in the document for search. */
+main .octo-section { display: none; }
+main .octo-section:target { display: block; }
+main:has(.octo-section:target) .octo-grid { display: none; }
+main .octo-detail-close { text-decoration: none; }
+main .octo-detail-back { display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
