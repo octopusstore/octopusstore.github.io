@@ -190,6 +190,19 @@
   window.addEventListener('hashchange', apply);
   apply();
 })();
+(function () {
+  var fab = document.querySelector('.octo-wa-float');
+  var bar = document.querySelector('.octo-cats');
+  if (!fab || !bar) return;
+  function guard() {
+    var a = fab.getBoundingClientRect(), b = bar.getBoundingClientRect();
+    var hit = !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+    if (hit) fab.classList.add('octo-wa-avoid'); else fab.classList.remove('octo-wa-avoid');
+  }
+  window.addEventListener('scroll', guard, { passive: true });
+  window.addEventListener('resize', guard);
+  guard();
+})();
 </script>
 </body>
 </html>
