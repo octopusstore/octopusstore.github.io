@@ -197,14 +197,16 @@
   function hits(a, b) {
     return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
   }
+  function under(a, el) {
+    return !!el && !!el.offsetParent && hits(a, el.getBoundingClientRect());
+  }
   function guard() {
     var a = fab.getBoundingClientRect();
     var hit = hits(a, bar.getBoundingClientRect());
     if (!hit) {
-      var ctas = document.querySelectorAll('.octo-tile-cta');
-      for (var i = 0; i < ctas.length; i++) {
-        if (!ctas[i].offsetParent) continue;
-        if (hits(a, ctas[i].getBoundingClientRect())) { hit = true; break; }
+      var targets = document.querySelectorAll('.octo-tile-cta, .octo-pay');
+      for (var i = 0; i < targets.length; i++) {
+        if (under(a, targets[i])) { hit = true; break; }
       }
     }
     if (hit) fab.classList.add('octo-wa-avoid'); else fab.classList.remove('octo-wa-avoid');
