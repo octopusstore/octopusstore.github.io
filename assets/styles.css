@@ -1207,6 +1207,10 @@ html[data-view="cats"][data-cat="accounts"] .octo-catpanel[data-cat="accounts"] 
 .octo-uc-num { font-family: var(--file-font-display); font-size: 34px; font-weight: 700; line-height: 1.05; color: rgb(247, 249, 255); letter-spacing: 0.5px; text-shadow: rgba(3, 4, 10, 0.95) 0px 1px 3px, rgba(3, 4, 10, 0.95) 0px 0px 14px; }
 .octo-uc-unit { font-family: var(--ds-font-text); font-size: 11px; font-weight: 700; letter-spacing: 3px; color: rgba(247, 249, 255, 0.7); }
 .octo-uc-unit.is-ar { font-size: 13px; letter-spacing: 0; }
+.octo-tile-cover-art { display: grid; place-items: center; background: rgb(5, 7, 15); }
+.octo-tile-cover-art .octo-tile-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.octo-tile-cover-art .octo-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 7, 15, 0.32) 0%, rgba(5, 7, 15, 0.6) 58%, rgba(5, 7, 15, 0.78) 100%); }
+.octo-tile-cover-art::before { content: ""; position: absolute; inset: 0; background: radial-gradient(62% 58% at 50% 50%, rgba(5, 7, 15, 0.62) 0%, rgba(5, 7, 15, 0) 72%); }
 .octo-tile-cta { align-self: stretch; justify-content: center; height: 30px; margin-top: 8px; padding: 0 12px; font-size: 12px; font-weight: 700; }
 /* customer service on WhatsApp */
 main.file-card { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
