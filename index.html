@@ -1246,13 +1246,25 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
     return out.replace(/\s+/g, ' ').trim();
   }
 
+  function enTextOf(el) {
+    if (!el) return '';
+    var out = '';
+    (function w(n) {
+      for (var c = n.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) { var o = saved.get(c); out += trText(o === undefined ? c.nodeValue : o); }
+        else if (c.nodeType === 1) w(c);
+      }
+    })(el);
+    return out.replace(/\s+/g, ' ').trim();
+  }
+
   function cartItemFrom(a) {
     var dAr = cardData(a, arTextOf);
     var card = a.closest('.octo-item') || a.closest('.octo-tile') || a.parentNode;
     var nameEl = q(card, '.octo-item-title') || q(card, '.octo-tile-name');
     var nAr = arTextOf(nameEl) || dAr.pack;
     var extra = (dAr.pack.indexOf(nAr) === 0) ? dAr.pack.slice(nAr.length).trim() : '';
-    var nEn = trText(nAr);
+    var nEn = enTextOf(nameEl) || trText(nAr);
     var price = priceNum(dAr.price);
     return {
       k: dAr.cat + '|' + dAr.pack + '|' + dAr.price,
