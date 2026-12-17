@@ -162,6 +162,27 @@ html[data-theme="dark"] .octo-paysteps li::before{background:#2f6f9e}
 html[data-theme="dark"] .octo-copy{background:#2f6f9e}
 html[data-theme="dark"] .octo-copy[data-ok="1"]{background:#12a854}
 
+/* ============ rating card after the order ============ */
+.octo-rate{margin:14px 0 0;padding:12px;border:1px solid var(--ds-hairline,rgba(0,0,0,.1));border-radius:14px;background:var(--octo-sum)}
+.octo-rate-hd{margin:0 0 4px;font-size:14px;font-weight:800;line-height:1.4}
+.octo-rate-note{margin:0 0 8px;font-size:11.5px;line-height:1.55;color:var(--octo-sheet-ink2)}
+.octo-stars{display:flex;justify-content:center;gap:2px;margin:0 0 10px;direction:ltr}
+.octo-stars button{width:46px;height:46px;padding:0;border:0;border-radius:10px;background:transparent;color:#c3b7aa;font-family:inherit;font-size:27px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s ease,color .1s ease}
+.octo-stars button:active{transform:scale(.92)}
+.octo-stars button[aria-checked="true"]{color:#f0b429}
+.octo-stars button:focus-visible{outline:2px solid var(--octo-acc,#2f6f9e);outline-offset:1px}
+.octo-rate .octo-f{margin:0 0 10px}
+.octo-ratesend{display:block;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:12px;background:var(--octo-acc,#1d3557);color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.octo-ratesend:disabled{opacity:.45;cursor:default}
+.octo-ratesend[data-ok="1"]{background:#12a854}
+.octo-ratedone{margin:9px 0 0;font-size:12px;font-weight:700;line-height:1.6;color:#12a854}
+.octo-ratedone[hidden]{display:none}
+.octo-rate-again{display:inline-block;margin-top:4px;color:var(--octo-sheet-ink2);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+html[data-theme="dark"] .octo-stars button{color:rgba(255,255,255,.24)}
+html[data-theme="dark"] .octo-stars button[aria-checked="true"]{color:#f0b429}
+html[data-theme="dark"] .octo-ratesend{background:#2f6f9e}
+html[data-theme="dark"] .octo-ratesend[data-ok="1"]{background:#12a854}
+
 /* ================= dark mode ================= */
 html[data-theme="dark"]{
   color-scheme:dark;
@@ -1046,10 +1067,92 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
           'WhatsApp opened on the shop number. Attach the screenshot there with the paperclip before you send.'), 'info');
       }
 
-      go.addEventListener('click', plainSend);
+      go.addEventListener('click', function () {
+        plainSend();
+        showRating(ctx);
+      });
     });
   }
 
+
+  /* ================= rating after the order ================= */
+  function showRating(ctx) {
+    if (!bodyEl || ui.getAttribute('data-open') !== '1' || bodyEl.querySelector('.octo-rate')) return;
+    var L = lang() === 'en';
+    var box = doc.createElement('div');
+    box.className = 'octo-rate';
+    box.innerHTML = ''
+      + '<p class="octo-rate-hd">' + T('إيه رأيك في الطلب؟', 'How was your order?') + '</p>'
+      + '<p class="octo-rate-note">' + T('قيّم الطلب بالنجوم، واكتب رأيك لو حبيت. التقييم بيروح للمحل على واتساب، ومش بيتنشر على الموقع.', 'Rate the order with the stars and add a few words if you like. The rating goes to the shop on WhatsApp and is not published on the site.') + '</p>'
+      + '<div class="octo-stars" role="radiogroup" aria-label="' + T('تقييم الطلب من 5', 'Rate the order out of 5') + '"></div>'
+      + '<div class="octo-f"><label for="octo-rate-text">' + T('رأيك', 'Your words') + ' (' + T('اختياري', 'optional') + ')</label>'
+      + '<textarea id="octo-rate-text" rows="2" maxlength="400" placeholder="' + T('اكتب رأيك في سطرين', 'A line or two about the order') + '"></textarea></div>'
+      + '<button type="button" class="octo-ratesend" disabled>' + T('ابعت التقييم على واتساب', 'Send the rating on WhatsApp') + '</button>'
+      + '<p class="octo-ratedone" role="status" hidden></p>';
+    bodyEl.appendChild(box);
+
+    var stars = box.querySelector('.octo-stars'), send = box.querySelector('.octo-ratesend'), done = box.querySelector('.octo-ratedone');
+    var picked = 0;
+
+    function paint() {
+      var bs = stars.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-checked', String(i < picked));
+    }
+    function star(n) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', 'false');
+      b.setAttribute('aria-label', T(n + ' من 5', n + ' out of 5'));
+      b.textContent = '\u2605';
+      b.addEventListener('click', function () {
+        picked = n;
+        paint();
+        send.disabled = false;
+        send.removeAttribute('data-ok');
+        done.hidden = true;
+      });
+      stars.appendChild(b);
+    }
+    for (var s = 1; s <= 5; s++) star(s);
+
+    send.addEventListener('click', function () {
+      if (!picked) return;
+      var words = (box.querySelector('#octo-rate-text').value || '').replace(/\s+/g, ' ').trim().slice(0, 400);
+      var pack = (ctx.d && ctx.d.pack) ? ctx.d.pack : '';
+      var price = (ctx.d && ctx.d.price) ? ctx.d.price : '';
+      var lines = [];
+      if (L) {
+        lines.push('New rating from the website');
+        if (pack) lines.push('Order: ' + pack + (price ? ' - ' + price : ''));
+        lines.push('Rating: ' + picked + ' out of 5');
+        if (words) lines.push("Customer's words: " + words);
+      } else {
+        lines.push('تقييم جديد من الموقع');
+        if (pack) lines.push('الطلب: ' + pack + (price ? ' — ' + price : ''));
+        lines.push('التقييم: ' + picked + ' من 5');
+        if (words) lines.push('كلام العميل: ' + words);
+      }
+      var url = WA + encodeURIComponent(lines.join('\n'));
+      var w = null;
+      try { w = window.open(url, '_blank'); } catch (e) { }
+      if (w) { try { w.opener = null; } catch (e3) { } }
+      if (!w) { try { window.location.href = url; } catch (e2) { } }
+      send.setAttribute('data-ok', '1');
+      done.hidden = false;
+      done.textContent = T('ابعت الرسالة هناك عشان توصلنا. شكراً!', 'Send it there so it reaches the shop. Thank you!');
+      var again = doc.createElement('a');
+      again.className = 'octo-rate-again';
+      again.href = url;
+      again.target = '_blank';
+      again.rel = 'noopener noreferrer';
+      again.textContent = T('افتح واتساب تاني', 'Open WhatsApp again');
+      done.appendChild(doc.createTextNode(' '));
+      done.appendChild(again);
+    });
+
+    try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { }
+  }
 
   /* ---- toast ---- */
   var toastEl = null, toastTimer = null;
