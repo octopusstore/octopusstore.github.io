@@ -144,18 +144,13 @@ main.file-card>.octo-gear svg{width:21px;height:21px;display:block}
 .octo-payhint{margin:9px 0 0;font-size:11.5px;line-height:1.5;color:var(--octo-sheet-ink2)}
 .octo-paynote{margin:8px 0 0;font-size:11.5px;font-weight:700;line-height:1.55;color:#d0492f}
 .octo-paynote[hidden]{display:none}
-.octo-shot{margin:0 0 11px}
-.octo-shot-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;box-sizing:border-box;border:1px dashed var(--ds-hairline,rgba(0,0,0,.3));border-radius:13px;background:var(--octo-input);color:inherit;font-size:14px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.octo-shot-btn svg{width:19px;height:19px;flex:0 0 auto}
-.octo-shot-file{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.octo-shot-prev{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:8px;border:1px solid var(--ds-hairline,rgba(0,0,0,.14));border-radius:13px;background:var(--octo-input)}
-.octo-shot-prev[hidden]{display:none}
-.octo-shot-prev img{width:54px;height:54px;flex:0 0 auto;object-fit:cover;border-radius:9px;background:#0b1220}
-.octo-shot-meta{flex:1 1 auto;min-width:0;display:block}
-.octo-shot-meta b{display:block;font-size:13px;font-weight:800;line-height:1.35}
-.octo-shot-meta span{display:block;font-size:11.5px;line-height:1.4;color:var(--octo-sheet-ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.octo-shot-del{flex:0 0 auto;min-height:40px;padding:0 12px;border:1px solid var(--ds-hairline,rgba(0,0,0,.18));border-radius:11px;background:transparent;color:inherit;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
-.octo-shot-hint{margin:7px 0 0;font-size:11.5px;line-height:1.5;color:var(--octo-sheet-ink2)}
+.octo-paysteps{margin:0 0 12px;padding:11px 12px;border:1px solid var(--ds-hairline,rgba(0,0,0,.1));border-radius:14px;background:var(--octo-input)}
+.octo-paysteps ol{margin:0;padding:0;list-style:none;counter-reset:octostep}
+.octo-paysteps li{position:relative;margin:0 0 8px;padding-inline-start:25px;font-size:12.5px;line-height:1.6}
+.octo-paysteps li:last-child{margin-bottom:0}
+.octo-paysteps li::before{counter-increment:octostep;content:counter(octostep);position:absolute;inset-inline-start:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--octo-acc,#1d3557);color:#fff;font-size:10.5px;font-weight:800;line-height:18px;text-align:center}
+.octo-gonote{margin:8px 0 0;text-align:center;font-size:11.5px;line-height:1.5;color:var(--octo-sheet-ink2)}
+.octo-gonote bdi{font-weight:800;unicode-bidi:isolate}
 .octo-status{margin:0 0 11px;padding:10px 12px;border:1px solid rgba(47,111,158,.3);border-radius:12px;background:rgba(47,111,158,.1);font-size:12.5px;font-weight:600;line-height:1.6}
 .octo-status[hidden]{display:none}
 .octo-status[data-tone="warn"]{border-color:rgba(208,73,47,.36);background:rgba(208,73,47,.1)}
@@ -163,7 +158,7 @@ main.file-card>.octo-gear svg{width:21px;height:21px;display:block}
 .octo-copyorder{display:block;width:100%;margin:10px 0 0;padding:10px 6px;border:0;border-radius:11px;background:transparent;color:var(--octo-sheet-ink2);font-family:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .octo-copyorder[data-ok="1"]{color:#12a854}
 html[data-theme="dark"] .octo-cash-num{color:#f2f6ff}
-html[data-theme="dark"] .octo-shot-btn{border-color:rgba(255,255,255,.26)}
+html[data-theme="dark"] .octo-paysteps li::before{background:#2f6f9e}
 html[data-theme="dark"] .octo-copy{background:#2f6f9e}
 html[data-theme="dark"] .octo-copy[data-ok="1"]{background:#12a854}
 
@@ -995,13 +990,6 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
     } else flash(legacyCopy(v));
   }
 
-  function shareDataFor(file, text) {
-    if (!file || !navigator.share || !navigator.canShare) return null;
-    try { if (navigator.canShare({ files: [file], text: text })) return { files: [file], text: text }; } catch (e) { }
-    try { if (navigator.canShare({ files: [file] })) return { files: [file] }; } catch (e) { }
-    return null;
-  }
-
   function openPayStep(ctx) {
     var L = lang() === 'en';
     var amount = (ctx.qty > 1 && ctx.total !== null) ? (fmt(ctx.total * ctx.qty) + (L ? ' EGP' : ' جنيه')) : ctx.d.price;
@@ -1014,17 +1002,14 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
       + '<p class="octo-paynote" hidden></p>'
       + '<p class="octo-payhint">' + T('اتأكد إن اسم المستلم ' + CASH_HOLDER + ' قبل ما تأكد التحويل.', 'Check the receiver name is ' + CASH_HOLDER_EN + ' before you confirm the transfer.') + '</p>'
       + '</div>'
-      + '<div class="octo-shot">'
-      + '<label class="octo-shot-btn" for="octo-shot-file">'
-      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect><circle cx="8.5" cy="10" r="1.6"></circle><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"></path></svg>'
-      + T('ارفق صورة التحويل', 'Attach the transfer screenshot') + '</label>'
-      + '<input id="octo-shot-file" class="octo-shot-file" type="file" accept="image/*">'
-      + '<div class="octo-shot-prev" hidden><img alt=""><span class="octo-shot-meta"><b></b><span></span></span>'
-      + '<button type="button" class="octo-shot-del">' + T('غيّر', 'Change') + '</button></div>'
-      + '<p class="octo-shot-hint">' + T('صورة من معرض الصور، زي اسكرين شوت التحويل من تطبيق المحفظة.', 'An image from your gallery, like the screenshot of the transfer in your wallet app.') + '</p>'
-      + '</div>'
+      + '<div class="octo-paysteps"><ol>'
+      + '<li>' + T('حوّل المبلغ على رقم الكاش اللي فوق، وصوّر التحويل.', 'Transfer the amount to the cash number above, then screenshot the transfer.') + '</li>'
+      + '<li>' + T('دوس الزرار اللي تحت: واتساب هيفتح على رقم المحل على طول، من غير ما تختار حد.', 'Tap the button below: WhatsApp opens straight on the shop number, no contact to pick.') + '</li>'
+      + '<li>' + T('في واتساب دوس على المشبك 📎 وارفق صورة التحويل، وبعدها ابعت.', 'In WhatsApp tap the paperclip 📎, attach the screenshot, then send.') + '</li>'
+      + '</ol></div>'
       + '<p class="octo-status" role="status" hidden></p>'
       + '<button type="button" class="octo-send octo-go">' + T('ابعت الطلب على واتساب', 'Send the order on WhatsApp') + '</button>'
+      + '<p class="octo-gonote">' + T('الطلب بيروح على نفس الرقم اللي حوّلت عليه: <bdi dir="ltr">' + CASH + '</bdi>', 'The order goes to the same number you transferred to: <bdi dir="ltr">' + CASH + '</bdi>') + '</p>'
       + '<button type="button" class="octo-copyorder">' + T('انسخ نص الطلب', 'Copy the order text') + '</button>';
 
     openSheet(T('حوّل وابعت الإثبات', 'Pay and send proof'), html, function () {
@@ -1043,86 +1028,24 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
         setTimeout(function () { orderBtn.removeAttribute('data-ok'); }, 1900);
       });
 
-      var fileEl = bodyEl.querySelector('#octo-shot-file');
-      var prev = bodyEl.querySelector('.octo-shot-prev');
-      var prevImg = prev.querySelector('img');
-      var prevName = prev.querySelector('b');
-      var prevSize = prev.querySelector('.octo-shot-meta span');
-      var hint = bodyEl.querySelector('.octo-shot-hint');
       var statusEl = bodyEl.querySelector('.octo-status');
       var go = bodyEl.querySelector('.octo-go');
-      var picked = null, objUrl = null;
 
       function say(msg, tone) {
         statusEl.textContent = msg;
         statusEl.hidden = false;
         statusEl.setAttribute('data-tone', tone || 'info');
       }
-      function sayHint() {
-        if (picked && !shareDataFor(picked, ctx.text)) {
-          hint.textContent = T('المتصفح ده مش بيبعت الصورة لوحده. بعد ما واتساب يفتح، ارفقها من نفس الشات — الرقم فوق جاهز للنسخ.',
-            'This browser cannot send the image for you. After WhatsApp opens, attach it in the same chat - the number above stays copyable.');
-        } else if (picked) {
-          hint.textContent = T('الصورة هتتبعت مع الطلب على واتساب.', 'The screenshot will go with the order on WhatsApp.');
-        } else {
-          hint.textContent = T('صورة من معرض الصور، زي اسكرين شوت التحويل من تطبيق المحفظة.', 'An image from your gallery, like the screenshot of the transfer in your wallet app.');
-        }
-        go.textContent = (picked && shareDataFor(picked, ctx.text))
-          ? T('ابعت الطلب والصورة على واتساب', 'Send the order and the screenshot on WhatsApp')
-          : T('ابعت الطلب على واتساب', 'Send the order on WhatsApp');
-      }
-
-      fileEl.addEventListener('change', function () {
-        var f = fileEl.files && fileEl.files[0];
-        if (!f) return;
-        if (!/^image\//.test(f.type || '')) {
-          say(T('اختار صورة من معرض الصور.', 'Pick an image from your photos.'), 'warn');
-          fileEl.value = '';
-          return;
-        }
-        picked = f;
-        if (objUrl) URL.revokeObjectURL(objUrl);
-        objUrl = URL.createObjectURL(f);
-        prevImg.src = objUrl;
-        prevName.textContent = T('الصورة جاهزة', 'Screenshot ready');
-        prevSize.textContent = f.name + ' · ' + Math.max(1, Math.round(f.size / 1024)) + ' KB';
-        prev.hidden = false;
-        fileEl.value = '';
-        statusEl.hidden = true;
-        if (f.size > 16 * 1024 * 1024) say(T('الصورة كبيرة، واتساب ممكن يرفضها. لو حصل كده ابعتها من غير ضغط.', 'That image is large and WhatsApp may refuse it. If it does, send a lighter one.'), 'warn');
-        sayHint();
-      });
-
-      prev.querySelector('.octo-shot-del').addEventListener('click', function () { fileEl.click(); });
 
       function plainSend() {
-        window.open(ctx.url, '_blank', 'noopener');
-        if (picked) {
-          say(T('الطلب اتفتح على واتساب، والصورة مش اتبعتت معاه. ارفقها في نفس الشات من زرار المشبك. الرقم فوق لسه جاهز للنسخ.',
-            'The order opened in WhatsApp without the picture. Attach it in the same chat. The number above is still there to copy.'), 'warn');
-        } else {
-          say(T('الطلب اتفتح على واتساب. لو التحويل لسه ما اتبعتش، ارفق صورة التحويل من نفس الشات.',
-            'The order opened in WhatsApp. If you have not sent the transfer yet, attach the screenshot in the same chat.'), 'info');
-        }
+        var w = null;
+        try { w = window.open(ctx.url, '_blank', 'noopener'); } catch (e) { }
+        if (!w) { try { window.location.href = ctx.url; } catch (e2) { } }
+        say(T('واتساب فتح على رقم المحل. ارفق صورة التحويل هناك من المشبك 📎 قبل ما تبعت.',
+          'WhatsApp opened on the shop number. Attach the screenshot there with the paperclip before you send.'), 'info');
       }
 
-      go.addEventListener('click', function () {
-        var data = picked ? shareDataFor(picked, ctx.text) : null;
-        if (!data) { plainSend(); return; }
-        try {
-          navigator.share(data).then(function () {
-            say(T('الصورة والطلب اتبعتوا للتطبيق اللي اخترته. لو الطلب مش مكتوب في الشات، انسخه من زرار تحت.',
-              'The picture and the order went to the app you picked. If the text is missing in the chat, copy it with the button below.'), 'ok');
-          }, function (err) {
-            if (err && err.name === 'AbortError') {
-              say(T('مفيش حاجة اتبعتت. تقدر تبعتها تاني من الزرار ده، أو تبعتها من غير صورة.',
-                'Nothing was sent. You can try again with this button, or send it without the picture.'), 'warn');
-            } else {
-              plainSend();
-            }
-          });
-        } catch (e) { plainSend(); }
-      });
+      go.addEventListener('click', plainSend);
     });
   }
 
