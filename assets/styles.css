@@ -2032,3 +2032,50 @@ main.file-card {
   color: rgba(247, 249, 255, 0.92);
   text-shadow: 0 1px 3px rgba(3, 4, 10, 0.95), 0 0 10px rgba(3, 4, 10, 0.85);
 }
+
+/* ---- Mobile Legends: diamonds charged to Player ID ----------------------- */
+.octo-catpanel[data-cat="mlbb"] { --octo-acc: #2b6cb8; }
+html[data-view="cats"][data-cat="mlbb"] .octo-catpanel[data-cat="mlbb"] { display: block; }
+.octo-ml { display: flex; flex-direction: column; }
+.octo-ml .octo-tile-cta { margin-top: auto; }
+.octo-ml .octo-tile-cover-art .octo-scrim {
+  background: linear-gradient(180deg, rgba(5, 7, 15, 0.05) 0%, rgba(5, 7, 15, 0.22) 56%, rgba(5, 7, 15, 0.52) 100%);
+}
+.octo-ml .octo-tile-cover-art::before {
+  background: radial-gradient(58% 52% at 50% 50%, rgba(5, 7, 15, 0.40) 0%, rgba(5, 7, 15, 0) 78%);
+}
+.octo-ml .octo-uc-unit {
+  color: rgba(247, 249, 255, 0.92);
+  text-shadow: 0 1px 3px rgba(3, 4, 10, 0.95), 0 0 10px rgba(3, 4, 10, 0.85);
+}
+@media (max-width: 700px) {
+  .octo-cats > :last-child:nth-child(3n + 2) { grid-column: span 2; }
+}
+
+
+/* ---- PUBG pass cards: the owner's own art, price under the picture ------ */
+.octo-pass .octo-tile-cover-art .octo-scrim {
+  background: linear-gradient(180deg, rgba(5, 7, 15, 0.10) 0%, rgba(5, 7, 15, 0.26) 58%, rgba(5, 7, 15, 0.52) 100%);
+}
+.octo-pass .octo-tile-cover-art::before {
+  background: radial-gradient(72% 60% at 50% 45%, rgba(5, 7, 15, 0.18) 0%, rgba(5, 7, 15, 0) 82%);
+}
+.octo-pass-top .octo-tile-art { object-position: center top; }
+.octo-pass .octo-pass-price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 6px 2px 0;
+  font-family: var(--file-font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--octo-acc);
+}
+.octo-pass .octo-pass-unit {
+  font-family: var(--ds-font-text);
+  font-size: 12px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--octo-acc) 70%, #4d3533);
+}
+.octo-pass .octo-tile-name { min-height: 0; }
