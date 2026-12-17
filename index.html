@@ -1203,5 +1203,48 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
 })();
 
 </script>
+
+<!-- OCTOPUS live chat (tawk.to): Arabic and English widgets, one per page load -->
+<script>
+(function () {
+  var PROP = '6b236b8cd064714409ee1916';
+  var WID = { ar: '1ka15srfs', en: '1ka15o71n' };
+  var d = document.documentElement;
+  var lang = d.getAttribute('data-lang') === 'en' ? 'en' : 'ar';
+
+  var api = window.Tawk_API = window.Tawk_API || {};
+  window.Tawk_LoadStart = new Date();
+
+  /* sit above the WhatsApp button and the settings gear, never on top of them */
+  api.customStyle = {
+    visibility: {
+      desktop: { position: 'br', xOffset: '8', yOffset: '76' },
+      mobile: { position: 'br', xOffset: '8', yOffset: '76' }
+    }
+  };
+
+  /* keep the bubble out of the way while one of the shop sheets is open */
+  api.onLoad = function () {
+    var sheet = document.querySelector('.octo-ui');
+    var wa = document.querySelector('.octo-wa-float');
+    function sync() {
+      var open = !!(sheet && sheet.getAttribute('data-open') === '1');
+      try { open ? api.hideWidget() : api.showWidget(); } catch (e) {}
+      if (wa) wa.classList.toggle('octo-wa-avoid', open);
+    }
+    sync();
+    if (sheet && window.MutationObserver) {
+      new MutationObserver(sync).observe(sheet, { attributes: true, attributeFilter: ['data-open'] });
+    }
+  };
+
+  var s1 = document.createElement('script');
+  s1.async = true;
+  s1.src = 'https://embed.tawk.to/' + PROP + '/' + WID[lang];
+  s1.charset = 'UTF-8';
+  s1.setAttribute('crossorigin', '*');
+  document.body.appendChild(s1);
+})();
+</script>
 </body>
 </html>
