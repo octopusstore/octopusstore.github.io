@@ -1295,7 +1295,18 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
       btn.type = 'button';
       btn.className = 'octo-add';
       btn.textContent = T('أضف للسلة', 'Add to cart');
-      var host = card.querySelector('.octo-hw-mid') || card.querySelector('.octo-item-body') || card;
+      var host = card.querySelector('.octo-hw-mid') || card.querySelector('.octo-item-body');
+      if (!host && card.className.indexOf('octo-hw-row') > -1) {
+        var nm = card.querySelector('.octo-hw-name');
+        if (nm) {
+          var mid = doc.createElement('span');
+          mid.className = 'octo-hw-mid';
+          nm.parentNode.insertBefore(mid, nm);
+          mid.appendChild(nm);
+          host = mid;
+        }
+      }
+      if (!host) host = card;
       (function (b, a) {
         b.addEventListener('click', function (ev) {
           ev.preventDefault(); ev.stopPropagation();
