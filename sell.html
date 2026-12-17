@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيع حسابك · OCTOPUS STORE</title>
+<meta name="description" content="عندك حساب لعبة للبيع؟ اكتب بياناته هنا والعرض بيوصلنا على واتساب على طول — OCTOPUS STORE">
+<link rel="canonical" href="https://octopusstore.github.io/sell.html">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>
+(function(){
+  var d=document.documentElement;
+  function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var p=new URLSearchParams(location.search);
+  var th=p.get('theme')||ls('octo-theme')||'auto';
+  var lg=p.get('lang')||ls('octo-lang')||'ar';
+  if(p.get('theme'))set('octo-theme',th);
+  if(p.get('lang'))set('octo-lang',lg);
+  if(['light','dark','auto'].indexOf(th)<0)th='auto';
+  var dark=th==='dark'||(th==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  d.setAttribute('data-theme',dark?'dark':'light');
+  d.setAttribute('data-theme-pref',th);
+  d.setAttribute('data-lang',lg==='en'?'en':'ar');
+  d.setAttribute('lang',lg==='en'?'en':'ar');
+  d.setAttribute('dir',lg==='en'?'ltr':'rtl');
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute('content',dark?'#070b14':'#05070f');
+})();
+</script>
+<style>
+:root{--card:#fffdf8;--ink:#2a1a16;--ink2:#6b544f;--line:rgba(42,26,22,.14);--raise:#f6f1e9;--gold:#b8891b;--goldsoft:rgba(247,201,74,.22);--acc:#1d3557;--page1:#05070f;--page2:#0b1220;--input:#ffffff}
+html[data-theme="dark"]{--card:#131b29;--ink:#eef3ff;--ink2:#aebbd0;--line:rgba(255,255,255,.14);--raise:#1a2434;--gold:#f0b429;--goldsoft:rgba(247,201,74,.14);--acc:#2f6f9e;--input:#0f1626}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#123 0%,var(--page1) 60%),linear-gradient(180deg,var(--page1) 0%,var(--page2) 100%);background-attachment:fixed;color:var(--ink);font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.t-wrap{max-width:560px;margin:0 auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom,0px))}
+.t-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.t-back,.t-lang{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(18,25,40,.66);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;font-weight:800;text-decoration:none}
+.t-lang{min-width:44px;padding:0 12px;font-size:12.5px;letter-spacing:.04em}
+.t-card{background:var(--card);color:var(--ink);border-radius:18px;padding:18px 16px 16px;box-shadow:0 14px 40px rgba(4,7,14,.45)}
+.t-card h1{margin:0 0 6px;font-size:21px;line-height:1.35;font-weight:800}
+.f-sub{margin:0 0 16px;font-size:12.5px;line-height:1.7;color:var(--ink2);font-weight:700}
+.f{margin:0 0 13px}
+.f label{display:block;margin:0 0 6px;font-size:12.5px;font-weight:800;line-height:1.5;color:var(--ink)}
+.f input,.f select,.f textarea{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--input);color:inherit;font-family:inherit;font-size:16px;line-height:1.4}
+.f textarea{min-height:78px;resize:vertical;line-height:1.6}
+.f select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-inline-end:34px}
+html[dir="rtl"] .f select{background-position:18px 20px,23px 20px}
+.f[data-bad] input,.f[data-bad] select,.f[data-bad] textarea{border-color:#d0342c;box-shadow:0 0 0 2px rgba(208,52,44,.18)}
+.err{margin:0 0 11px;padding:10px 12px;border-radius:11px;background:rgba(208,52,44,.1);border:1px solid rgba(208,52,44,.42);color:#a52a22;font-size:12.5px;font-weight:800;line-height:1.6}
+.err[hidden]{display:none}
+html[data-theme="dark"] .err{background:rgba(255,120,120,.12);border-color:rgba(255,120,120,.45);color:#ffb3ad}
+.t-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin:6px 0 4px;padding:0 14px;border:0;border-radius:14px;background:linear-gradient(180deg,#2ad46b 0%,#12a854 100%);color:#04240f;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 10px 24px rgba(18,168,84,.32)}
+.t-btn:active{transform:translateY(1px)}
+.f-note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--raise);border:1px solid var(--line);font-size:12px;font-weight:700;line-height:1.7;color:var(--ink2);text-align:center}
+.t-foot{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.7;color:var(--ink2);text-align:center}
+.t-foot a{color:var(--ink2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.t-num{font-weight:800;letter-spacing:.04em;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+html[data-lang="en"] .lang-ar,html[data-lang="ar"] .lang-en{display:none}
+html:not([data-lang]) .lang-en{display:none}
+</style>
+</head>
+<body>
+<div class="t-wrap">
+  <div class="t-top">
+    <a class="t-back" href="./"><span class="lang-ar">رجوع للمتجر</span><span class="lang-en">Back to the store</span></a>
+    <a class="t-lang" id="t-lang" href="?lang=ar" hreflang="ar" lang="ar"><span class="lang-ar">EN</span><span class="lang-en">ع</span></a>
+  </div>
+
+  <main class="t-card">
+    <div class="lang-ar" dir="rtl">
+      <h1>بيع حسابك</h1>
+      <p class="f-sub">اكتب بيانات الحساب هنا، والعرض بيوصلنا على واتساب على طول.</p>
+
+      <form id="sell-ar" novalidate>
+        <div class="f" data-k="اللعبة">
+          <label for="ar-game">اللعبة</label>
+          <select id="ar-game" data-req="1">
+            <option value="">اختار اللعبة</option>
+            <option>ببجي موبايل</option>
+            <option>فري فاير</option>
+            <option>موبايل ليجندز</option>
+            <option>FC Mobile</option>
+            <option>وي بلاي</option>
+            <option>لعبة تانية</option>
+          </select>
+        </div>
+        <div class="f" data-k="آي دي الحساب">
+          <label for="ar-id">آي دي الحساب</label>
+          <input id="ar-id" type="text" inputmode="numeric" autocomplete="off" data-digits="1" data-min="4" data-req="1" placeholder="مثال: 51234567">
+        </div>
+        <div class="f" data-k="المستوى أو الرانك">
+          <label for="ar-lvl">المستوى أو الرانك</label>
+          <input id="ar-lvl" type="text" autocomplete="off" data-min="1" data-req="1" placeholder="مثال: لفل 60 · كونكر">
+        </div>
+        <div class="f" data-k="محتوى الحساب">
+          <label for="ar-cont">محتوى الحساب (سكنات، شخصيات، عملات)</label>
+          <textarea id="ar-cont" data-min="3" data-req="1" placeholder="مثال: 12 سكن، 3 شخصيات، 2000 شدة"></textarea>
+        </div>
+        <div class="f" data-k="السعر المطلوب">
+          <label for="ar-price">السعر المطلوب بالجنيه</label>
+          <input id="ar-price" type="text" inputmode="numeric" autocomplete="off" data-digits="1" data-money="1" data-min="2" data-unit="جنيه" data-req="1" placeholder="مثال: 3000">
+        </div>
+        <div class="f" data-k="رقم واتساب البايع">
+          <label for="ar-wa">رقم واتساب البايع</label>
+          <input id="ar-wa" type="text" inputmode="numeric" autocomplete="off" data-digits="1" data-min="8" data-req="1" placeholder="مثال: 01012345678">
+        </div>
+        <div class="f" data-k="ملاحظات">
+          <label for="ar-notes">ملاحظات (اختياري)</label>
+          <textarea id="ar-notes" rows="2" placeholder="أي حاجة تحب تضيفها"></textarea>
+        </div>
+        <p class="err" role="alert" hidden></p>
+        <button class="t-btn" type="submit">ابعت العرض على واتساب</button>
+      </form>
+
+      <p class="f-note">يبعت صور الحساب على نفس الواتساب بعد الرسالة.</p>
+
+      <p class="t-foot">الأسعار بالجنيه المصري، والعرض بيوصلنا على واتساب <bdi class="t-num">01023872836</bdi>.<br><a href="./">رجوع للمتجر</a></p>
+    </div>
+
+    <div class="lang-en" dir="ltr">
+      <h1>Sell your account</h1>
+      <p class="f-sub">Fill in the account details here and the offer comes straight to us on WhatsApp.</p>
+
+      <form id="sell-en" novalidate>
+        <div class="f" data-k="Game">
+          <label for="en-game">Game</label>
+          <select id="en-game" data-req="1">
+            <option value="">Choose the game</option>
+            <option>PUBG Mobile</option>
+            <option>Free Fire</option>
+            <option>Mobile Legends</option>
+            <option>FC Mobile</option>
+            <option>WePlay</option>
+            <option>Another game</option>
+          </select>
+        </div>
+        <div class="f" data-k="Account ID">
+          <label for="en-id">Account ID</label>
+          <input id="en-id" type="text" inputmode="numeric" autocomplete="off" data-digits="1" data-min="4" data-req="1" placeholder="Example: 51234567">
+        </div>
+        <div class="f" data-k="Level or rank">
+          <label for="en-lvl">Level or rank</label>
+          <input id="en-lvl" type="text" autocomplete="off" data-min="1" data-req="1" placeholder="Example: level 60, Conqueror">
+        </div>
+        <div class="f" data-k="What's in the account">
+          <label for="en-cont">What's in the account (skins, characters, coins)</label>
+          <textarea id="en-cont" data-min="3" data-req="1" placeholder="Example: 12 skins, 3 characters, 2000 UC"></textarea>
+        </div>
+        <div class="f" data-k="Asking price">
+          <label for="en-price">Asking price in EGP</label>
+          <input id="en-price" type="text" inputmode="numeric" autocomplete="off" data-digits="1" data-money="1" data-min="2" data-unit="EGP" data-req="1" placeholder="Example: 3000">
+        </div>
+        <div class="f" data-k="Seller WhatsApp">
+          <label for="en-wa">Your WhatsApp number</label>
+          <input id="en-wa" type="text" inputmode="numeric" autocomplete="off" data-digits="1" data-min="8" data-req="1" placeholder="Example: 01012345678">
+        </div>
+        <div class="f" data-k="Notes">
+          <label for="en-notes">Notes (optional)</label>
+          <textarea id="en-notes" rows="2" placeholder="Anything else you want to add"></textarea>
+        </div>
+        <p class="err" role="alert" hidden></p>
+        <button class="t-btn" type="submit">Send the offer on WhatsApp</button>
+      </form>
+
+      <p class="f-note">Send the account photos on the same WhatsApp after the message.</p>
+
+      <p class="t-foot">Prices are in Egyptian pounds, and the offer reaches us on WhatsApp <bdi class="t-num">01023872836</bdi>.<br><a href="./">Back to the store</a></p>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var WA = 'https://wa.me/201023872836?text=';
+
+  function digitsOnly(inp){
+    inp.addEventListener('input', function(){
+      var v = inp.value.replace(/[^\d]/g, '');
+      if (v !== inp.value) inp.value = v;
+      var box = inp.closest('.f');
+      if (box) box.removeAttribute('data-bad');
+    });
+  }
+
+  function money(v){
+    var n = v.replace(/[^\d]/g, '');
+    if (!n) return v;
+    return n.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function wire(formId, lang){
+    var form = document.getElementById(formId);
+    if (!form) return;
+    var err = form.querySelector('.err');
+    var L = lang === 'en';
+    var boxes = [].slice.call(form.querySelectorAll('.f[data-k]'));
+
+    boxes.forEach(function(box){
+      var el = box.querySelector('input,select,textarea');
+      if (!el) return;
+      if (el.getAttribute('data-digits') === '1') digitsOnly(el);
+      el.addEventListener('input', function(){ box.removeAttribute('data-bad'); });
+      el.addEventListener('change', function(){ box.removeAttribute('data-bad'); });
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      err.hidden = true;
+      boxes.forEach(function(box){ box.removeAttribute('data-bad'); });
+      var bad = null, badShort = null, vals = [];
+      boxes.forEach(function(box){
+        var el = box.querySelector('input,select,textarea');
+        var k = box.getAttribute('data-k');
+        var v = (el.value || '').trim();
+        if (el.tagName === 'SELECT') {
+          if (!v) { if (el.getAttribute('data-req') === '1' && !bad) bad = box; return; }
+          v = el.options[el.selectedIndex].text;
+        } else if (!v) {
+          if (el.getAttribute('data-req') === '1' && !bad) bad = box;
+          return;
+        } else {
+          var min = parseInt(el.getAttribute('data-min'), 10) || 0;
+          if (v.length < min) { if (!bad && !badShort) badShort = box; return; }
+          if (el.getAttribute('data-money') === '1') v = money(v);
+        }
+        if (el.getAttribute('data-unit')) v = v + ' ' + el.getAttribute('data-unit');
+        vals.push(k + ': ' + v);
+      });
+
+      if (bad || badShort) {
+        var box2 = bad || badShort;
+        var k2 = box2.getAttribute('data-k');
+        var el2 = box2.querySelector('input,select,textarea');
+        if (bad) {
+          err.textContent = L ? ('Enter the ' + k2 + ' before sending.') : ('اكتب ' + k2 + ' الأول قبل ما تبعت العرض.');
+        } else {
+          var mn = el2.getAttribute('data-min');
+          err.textContent = L ? (k2 + ' looks incomplete - at least ' + mn + ' characters.') : (k2 + ' ناقص، لازم ' + mn + ' أرقام على الأقل.');
+        }
+        err.hidden = false;
+        box2.setAttribute('data-bad', '1');
+        try { el2.focus(); } catch (e2) {}
+        return;
+      }
+
+      var lines = [ L ? 'Account for sale from the website' : 'عرض حساب للبيع من الموقع' ].concat(vals);
+      var url = WA + encodeURIComponent(lines.join('\n'));
+      var w = window.open(url, '_blank', 'noopener');
+      if (!w) location.href = url;
+    });
+  }
+
+  wire('sell-ar', 'ar');
+  wire('sell-en', 'en');
+
+  var a = document.getElementById('t-lang');
+  if (a) {
+    function cur(){ return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'ar'; }
+    function sync(){
+      var next = cur() === 'en' ? 'ar' : 'en';
+      a.setAttribute('href', '?lang=' + next);
+      a.setAttribute('hreflang', next);
+      a.setAttribute('lang', next);
+    }
+    sync();
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var next = cur() === 'en' ? 'ar' : 'en';
+      try { localStorage.setItem('octo-lang', next); } catch (err2) {}
+      location.href = '?lang=' + next;
+    });
+  }
+})();
+</script>
+</body>
+</html>
