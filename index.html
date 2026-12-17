@@ -1153,7 +1153,7 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
     var wa = document.querySelector('.octo-wa-float');
     function sync() {
       var open = !!(sheet && sheet.getAttribute('data-open') === '1');
-      try { open ? api.hideWidget() : api.showWidget(); } catch (e) {}
+      try { if (open) { if (api.minimize) api.minimize(); api.hideWidget(); } else { api.showWidget(); } } catch (e) {}
       if (wa) wa.classList.toggle('octo-wa-avoid', open);
     }
     sync();
