@@ -1985,3 +1985,38 @@ main.file-card {
   .octo-cat:nth-child(3n + 1) { border-inline-start: 0; }
   .octo-cats > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
 }
+
+/* ---- PUBG: Royale Pass & Prime ----------------------------------------- */
+.octo-sub-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0;
+  font-family: var(--ds-font-text);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 20px;
+  color: #6b4a0f;
+}
+.octo-sub-head::before,
+.octo-sub-head::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0), rgba(201, 162, 39, 0.55), rgba(201, 162, 39, 0));
+}
+.octo-pass { display: flex; flex-direction: column; }
+.octo-pass .octo-tile-cta { margin-top: auto; }
+
+.octo-pass-grid > .octo-pass:last-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 14px;
+}
+.octo-pass-grid > .octo-pass:last-child .octo-tile-cover { grid-row: 1 / span 2; }
+.octo-pass-grid > .octo-pass:last-child .octo-tile-name { margin-top: 0; }
