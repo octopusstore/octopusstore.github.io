@@ -1039,7 +1039,8 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
 
       function plainSend() {
         var w = null;
-        try { w = window.open(ctx.url, '_blank', 'noopener'); } catch (e) { }
+        try { w = window.open(ctx.url, '_blank'); } catch (e) { }
+        if (w) { try { w.opener = null; } catch (e3) { } }
         if (!w) { try { window.location.href = ctx.url; } catch (e2) { } }
         say(T('واتساب فتح على رقم المحل. ارفق صورة التحويل هناك من المشبك 📎 قبل ما تبعت.',
           'WhatsApp opened on the shop number. Attach the screenshot there with the paperclip before you send.'), 'info');
