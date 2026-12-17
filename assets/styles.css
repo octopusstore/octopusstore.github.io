@@ -2131,3 +2131,9 @@ main.file-card > .octo-dust { opacity: 0.26; }
 
 /* cards that no longer carry a picture: a touch less top padding */
 .octo-item:not(:has(.octo-item-photo)) .octo-item-body { padding-top: 18px; }
+/* tidy: the winter keyframes own opacity and filter, so switch them off */
+main.file-card>.octo-pagebg{animation:none;transform:none;opacity:.1;filter:blur(10px) saturate(.4) brightness(1.72) contrast(.4)}
+.octo-head{align-items:stretch}
+.octo-head-logo{align-self:flex-start}
+.octo-hero-line,.octo-hero-sub{width:100%}
+.octo-hero-sub bdi{white-space:nowrap}
