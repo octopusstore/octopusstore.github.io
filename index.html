@@ -201,6 +201,30 @@ html[data-theme="dark"] .octo-hw-row.is-out{background:#101725;border-color:rgba
 html[data-theme="dark"] .octo-hw-row{background:#131b29;border-color:rgba(255,255,255,.14)}
 .octo-hw-warn{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(179,34,42,.10);color:#b3222a;border:1px solid rgba(179,34,42,.20);font-size:12.5px;font-weight:700;line-height:1.6}
 html[data-theme="dark"] .octo-hw-warn{background:rgba(255,140,140,.14);color:#ffb3b3;border-color:rgba(255,140,140,.26)}
+.octo-cart-fab{position:fixed;z-index:200;inset-inline-end:12px;inset-inline-start:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:52px;height:52px;padding:0;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f2d98d 0%,#c9a227 100%);color:#241a06;box-shadow:0 8px 20px rgba(5,7,15,.28);cursor:pointer;font-family:inherit}
+.octo-cart-fab:active{transform:scale(.97)}
+.octo-cart-fab svg{width:24px;height:24px;flex:none}
+.octo-cart-n{position:absolute;top:-4px;inset-inline-start:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#b3222a;color:#fff;font-size:11px;font-weight:800;line-height:20px;text-align:center}
+.octo-cart-n[hidden]{display:none}
+.octo-add{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;padding:6px 12px;border:1px solid rgba(0,0,0,.14);border-radius:999px;background:#fff;color:#2a1a16;font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;cursor:pointer;align-self:flex-start}
+.octo-add:active{transform:scale(.98)}
+.octo-add[data-ok="1"]{background:#e9f7ee;border-color:#12a854;color:#0d7a3d}
+html[data-theme="dark"] .octo-add{background:#1b2434;border-color:rgba(255,255,255,.16);color:#dfe7f3}
+html[data-theme="dark"] .octo-add[data-ok="1"]{background:rgba(42,212,107,.16);border-color:#2ad46b;color:#9df0bb}
+.octo-hw-mid .octo-add{margin-top:6px}
+.octo-cart-list{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.octo-cart-line{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(0,0,0,.10);border-radius:14px;background:var(--ds-bg1,#fff)}
+html[data-theme="dark"] .octo-cart-line{background:#131b29;border-color:rgba(255,255,255,.14)}
+.octo-cart-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.octo-cart-sec{font-size:10.5px;font-weight:800;opacity:.62}
+.octo-cart-pack{font-size:13.5px;font-weight:800;line-height:1.4}
+.octo-cart-unit{font-size:12px;font-weight:700;opacity:.72}
+.octo-cart-ctl{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.octo-cart-del{width:28px;height:28px;padding:0;border:1px solid rgba(179,34,42,.28);border-radius:50%;background:transparent;color:#b3222a;font-size:16px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit}
+.octo-cart-total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:rgba(201,162,39,.14);font-size:15px;font-weight:800}
+.octo-cart-total b{font-size:17px;font-variant-numeric:tabular-nums}
+.octo-cart-empty{text-align:center;padding:18px 6px 10px}
+.octo-cart-empty p{margin:0 0 6px;font-size:14px;font-weight:700}
 .octo-catnote{margin:0 0 12px;font-size:12px;font-weight:700;line-height:1.65;color:var(--octo-sheet-ink2)}
 
 /* ============ legal links (terms page) ============ */
@@ -850,6 +874,7 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
     walk(MAIN, en);
     if (ui) walk(ui, en);
     doc.title = en ? 'OCTOPUS STORE - top-ups for every online game' : 'OCTOPUS STORE لشحن جميع الالعاب الاونلاين';
+    try { if (typeof cartRefresh === 'function') cartRefresh(); } catch (e) { }
   }
 
   function lang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'ar'; }
@@ -1039,36 +1064,37 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
   function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').replace(/(\d)([^\d\s.,+%])/g, '$1 $2').trim() : ''; }
   function q(scope, sel) { return scope ? scope.querySelector(sel) : null; }
 
-  function cardData(a) {
+  function cardData(a, getter) {
+    getter = getter || txt;
     var card = a.closest('.octo-item') || a.closest('.octo-tile') || a.parentNode;
     var sec = a.closest('.octo-section');
     var panel = a.closest('.octo-catpanel');
     var cat = (sec && sec.getAttribute('data-cat')) || (panel && panel.getAttribute('data-cat')) || 'weplay';
-    var sectionName = sec ? txt(q(sec, '.octo-detail-title')) : '';
+    var sectionName = sec ? getter(q(sec, '.octo-detail-title')) : '';
     if (!sectionName) {
       var tab = doc.querySelector('.octo-cat[data-cat="' + cat + '"]');
-      sectionName = txt(tab) || cat;
+      sectionName = getter(tab) || cat;
     }
     var priceEl = null, priceSel = ['.octo-item-price', '.octo-pass-price', '.octo-ml-price', '.octo-account-price', '.octo-shop-price', '.octo-tile-sub'];
     for (var i = 0; i < priceSel.length; i++) {
       var el = q(card, priceSel[i]);
-      if (el && /جنيه|EGP|درهم|AED/.test(txt(el))) { priceEl = el; break; }
+      if (el && /جنيه|EGP|درهم|AED/.test(getter(el))) { priceEl = el; break; }
     }
-    var price = txt(priceEl);
+    var price = getter(priceEl);
     var nameEl = q(card, '.octo-item-title') || q(card, '.octo-tile-name');
-    var name = txt(nameEl);
+    var name = getter(nameEl);
     var amount = '';
     var amtEl = q(card, '.octo-item-amount');
-    if (amtEl) amount = txt(amtEl);
+    if (amtEl) amount = getter(amtEl);
     else {
       var num = q(card, '.octo-uc-num'), unit = q(card, '.octo-uc-unit');
       if (num && priceEl && priceEl.contains(num)) { num = null; unit = null; }
-      if (num) amount = txt(num) + (unit ? ' ' + txt(unit) : '');
+      if (num) amount = getter(num) + (unit ? ' ' + getter(unit) : '');
       else {
         var fc = q(card, '.octo-fc-number');
         if (fc) {
-          var fu = txt(q(card, '.octo-fc-unit'));
-          amount = txt(fc) + (fu && name.toLowerCase().indexOf(fu.toLowerCase()) < 0 ? ' ' + fu : '');
+          var fu = getter(q(card, '.octo-fc-unit'));
+          amount = getter(fc) + (fu && name.toLowerCase().indexOf(fu.toLowerCase()) < 0 ? ' ' + fu : '');
         }
       }
     }
@@ -1076,7 +1102,7 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
     var detail = '';
     var sub = q(card, '.octo-tile-sub');
     if (sub && sub !== priceEl) {
-      var st = txt(sub);
+      var st = getter(sub);
       if (!/^(شحن على|Top-up on)/.test(st)) detail = st;
     }
     var pack = name + (amount ? ' ' + amount : '') + (detail ? ' — ' + detail : '');
@@ -1184,6 +1210,202 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
       });
     });
   }
+
+  /* ================= cart ================= */
+  var CART_KEY = 'octo-cart-v1';
+  var cart = [];
+  try { var cartRaw = localStorage.getItem(CART_KEY); if (cartRaw) cart = JSON.parse(cartRaw) || []; } catch (e) { cart = []; }
+  if (!Array.isArray(cart)) cart = [];
+
+  function cartSave() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { } }
+  function cartQty() { var n = 0, i; for (i = 0; i < cart.length; i++) n += (cart[i].q || 0); return n; }
+  function cartSum() { var t = 0, i; for (i = 0; i < cart.length; i++) t += (cart[i].price || 0) * (cart[i].q || 0); return t; }
+  function cartSec(it) { return lang() === 'en' ? (it.sEn || it.sAr) : it.sAr; }
+  function cartPack(it) { return lang() === 'en' ? (it.pEn || it.pAr) : it.pAr; }
+  function cartUnit(it) { return lang() === 'en' ? trText(it.unit) : it.unit; }
+
+  function arTextOf(el) {
+    if (!el) return '';
+    var out = '';
+    (function w(n) {
+      for (var c = n.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) { var o = saved.get(c); out += (o === undefined ? c.nodeValue : o); }
+        else if (c.nodeType === 1) w(c);
+      }
+    })(el);
+    return out.replace(/\s+/g, ' ').trim();
+  }
+
+  function cartItemFrom(a) {
+    var dAr = cardData(a, arTextOf);
+    var card = a.closest('.octo-item') || a.closest('.octo-tile') || a.parentNode;
+    var nameEl = q(card, '.octo-item-title') || q(card, '.octo-tile-name');
+    var nAr = arTextOf(nameEl) || dAr.pack;
+    var extra = (dAr.pack.indexOf(nAr) === 0) ? dAr.pack.slice(nAr.length).trim() : '';
+    var nEn = trText(nAr);
+    var price = priceNum(dAr.price);
+    return {
+      k: dAr.cat + '|' + dAr.pack + '|' + dAr.price,
+      cat: dAr.cat,
+      sAr: dAr.section, sEn: trText(dAr.section),
+      pAr: dAr.pack, pEn: (nEn + (extra ? ' ' + extra : '')).trim(),
+      unit: dAr.price, price: (price === null ? 0 : price), q: 1
+    };
+  }
+
+  function cartAdd(a, btn) {
+    if (!a || a.closest('[aria-disabled="true"]')) return;
+    var it = cartItemFrom(a), found = null, i;
+    for (i = 0; i < cart.length; i++) if (cart[i].k === it.k) { found = cart[i]; break; }
+    if (found) { if (found.q < 99) found.q++; } else { cart.push(it); }
+    cartSave(); cartRefresh();
+    if (btn) {
+      btn.setAttribute('data-ok', '1');
+      setTimeout(function () { btn.removeAttribute('data-ok'); }, 1200);
+    }
+    toast(T('اتضاف للسلة', 'Added to your cart'));
+  }
+
+  var cartFab = doc.createElement('button');
+  cartFab.type = 'button';
+  cartFab.className = 'octo-cart-fab';
+  cartFab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4H5a1 1 0 0 0 0 2h1.2l2.1 8.6A2 2 0 0 0 10.2 16H18a1 1 0 0 0 0-2h-7.8l-.3-1.2H18a2 2 0 0 0 1.9-1.4l1.4-4.6A1 1 0 0 0 20.4 5H8.1l-.3-1A1 1 0 0 0 7 4Zm2.6 14.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm8 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/></svg><span class="octo-cart-n" hidden>0</span>';
+  doc.body.appendChild(cartFab);
+  var cartBadge = cartFab.querySelector('.octo-cart-n');
+
+  function cartRefresh() {
+    var n = cartQty();
+    cartBadge.textContent = n;
+    if (n > 0) cartBadge.removeAttribute('hidden'); else cartBadge.setAttribute('hidden', '');
+    cartFab.setAttribute('aria-label', T('سلة المشتريات', 'Your cart'));
+    var adds = doc.querySelectorAll('.octo-add');
+    for (var i = 0; i < adds.length; i++) adds[i].textContent = T('أضف للسلة', 'Add to cart');
+  }
+
+  function cartInject() {
+    var cards = doc.querySelectorAll('.octo-item, .octo-hw-row');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.getAttribute('data-cart') === '1') continue;
+      if (card.getAttribute('aria-disabled') === 'true') continue;
+      var cta = card.querySelector('a.octo-item-cta, a.octo-tile-cta, a.octo-account-cta, a.octo-hw-hit');
+      if (!cta) continue;
+      card.setAttribute('data-cart', '1');
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'octo-add';
+      btn.textContent = T('أضف للسلة', 'Add to cart');
+      var host = card.querySelector('.octo-hw-mid') || card.querySelector('.octo-item-body') || card;
+      (function (b, a) {
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          cartAdd(a, b);
+        });
+      })(btn, cta);
+      host.appendChild(btn);
+    }
+  }
+
+  function openCart() {
+    var L = lang() === 'en';
+    var html = '';
+    if (!cart.length) {
+      html = '<div class="octo-cart-empty"><p>' + T('السلة فاضية.', 'Your cart is empty.') + '</p>'
+        + '<p class="octo-hint">' + T('اختار حاجة من المتجر ودوس «أضف للسلة».', 'Pick something in the store and tap "Add to cart".') + '</p></div>'
+        + '<button type="button" class="octo-send octo-cart-back">' + T('رجوع للمتجر', 'Back to the store') + '</button>';
+      openSheet(T('سلة المشتريات', 'Your cart'), html, function () {
+        var b = bodyEl.querySelector('.octo-cart-back');
+        if (b) b.addEventListener('click', closeSheet);
+      });
+      return;
+    }
+    html += '<div class="octo-cart-list">';
+    for (var i = 0; i < cart.length; i++) {
+      var it = cart[i];
+      html += '<div class="octo-cart-line" data-k="' + it.k.replace(/"/g, '&quot;') + '">'
+        + '<div class="octo-cart-info"><span class="octo-cart-sec">' + cartSec(it) + '</span>'
+        + '<span class="octo-cart-pack">' + cartPack(it) + '</span>'
+        + '<span class="octo-cart-unit">' + cartUnit(it) + '</span></div>'
+        + '<div class="octo-cart-ctl"><span class="octo-step"><button type="button" data-c="-1" aria-label="' + T('أقل', 'less') + '"' + (it.q <= 1 ? ' disabled' : '') + '>&minus;</button>'
+        + '<output>' + it.q + '</output>'
+        + '<button type="button" data-c="1" aria-label="' + T('أكتر', 'more') + '">+</button></span>'
+        + '<button type="button" class="octo-cart-del" data-del="1" aria-label="' + T('امسح من السلة', 'Remove') + '">&times;</button></div></div>';
+    }
+    html += '</div>';
+    html += '<div class="octo-cart-total"><span>' + T('الإجمالي', 'Total') + '</span><b>' + fmt(cartSum()) + (L ? ' EGP' : ' جنيه') + '</b></div>';
+    var waLbl = T('رقم الواتساب اللي يوصلك عليه الكود', 'WhatsApp number for the code');
+    html += '<div class="octo-f" data-k="WhatsApp number" data-lbl="' + waLbl + '"><label for="cart-wa">' + waLbl + '</label>'
+      + '<input id="cart-wa" name="cart-wa" type="text" inputmode="numeric" autocomplete="off" placeholder="' + T('مثال: 01012345678', 'Example: 01012345678') + '" pattern="[0-9]*" data-min="8" data-digits="1" data-req="1"></div>';
+    html += '<p class="octo-err" role="alert" hidden></p>';
+    html += '<button type="button" class="octo-send octo-cart-send">' + T('أكد الطلب', 'Confirm the order') + '</button>';
+
+    openSheet(T('سلة المشتريات', 'Your cart'), html, function () {
+      var totalEl = bodyEl.querySelector('.octo-cart-total b');
+      function drawTotal() { if (totalEl) totalEl.textContent = fmt(cartSum()) + (L ? ' EGP' : ' جنيه'); }
+      Array.prototype.forEach.call(bodyEl.querySelectorAll('.octo-cart-line'), function (line) {
+        var k = line.getAttribute('data-k'), it = null, j;
+        for (j = 0; j < cart.length; j++) if (cart[j].k === k) it = cart[j];
+        var out = line.querySelector('output');
+        Array.prototype.forEach.call(line.querySelectorAll('[data-c]'), function (b) {
+          b.addEventListener('click', function () {
+            if (!it) return;
+            var d = parseInt(b.getAttribute('data-c'), 10) || 0;
+            it.q = Math.min(99, Math.max(1, it.q + d));
+            out.textContent = it.q;
+            var minus = line.querySelector('[data-c="-1"]');
+            if (minus) minus.disabled = it.q <= 1;
+            cartSave(); cartRefresh(); drawTotal();
+          });
+        });
+        var del = line.querySelector('[data-del]');
+        if (del) del.addEventListener('click', function () {
+          cart = cart.filter(function (x) { return x.k !== k; });
+          cartSave(); cartRefresh(); closeSheet(); openCart();
+        });
+      });
+
+      var inp = bodyEl.querySelector('#cart-wa');
+      if (inp) inp.addEventListener('input', function () {
+        var v = inp.value.replace(/[^\d]/g, '');
+        if (v !== inp.value) inp.value = v;
+        inp.closest('.octo-f').removeAttribute('data-bad');
+      });
+
+      var err = bodyEl.querySelector('.octo-err');
+      bodyEl.querySelector('.octo-cart-send').addEventListener('click', function () {
+        err.hidden = true;
+        var box = bodyEl.querySelector('.octo-f[data-k]');
+        box.removeAttribute('data-bad');
+        var v = (inp.value || '').replace(/[^\d]/g, '');
+        if (!v) {
+          err.textContent = T('اكتب رقم الواتساب اللي يوصلك عليه الكود الأول.', 'Enter the WhatsApp number for the code first.');
+          err.hidden = false; box.setAttribute('data-bad', '1'); inp.focus(); return;
+        }
+        if (v.length < 8) {
+          err.textContent = T('رقم الواتساب ناقص، لازم 8 أرقام على الأقل.', 'That number looks incomplete - at least 8 digits.');
+          err.hidden = false; box.setAttribute('data-bad', '1'); inp.focus(); return;
+        }
+        var lines = [], i2;
+        lines.push(L ? 'New order from the website' : 'طلب جديد من الموقع');
+        for (i2 = 0; i2 < cart.length; i2++) {
+          var it2 = cart[i2];
+          lines.push(cartSec(it2) + ' / ' + cartPack(it2) + ' / ' + cartUnit(it2) + ' × ' + it2.q);
+        }
+        lines.push((L ? 'Total: ' : 'الإجمالي: ') + fmt(cartSum()) + (L ? ' EGP' : ' جنيه'));
+        lines.push((L ? 'WhatsApp number: ' : 'رقم الواتساب: ') + v);
+        var url = WA + encodeURIComponent(lines.join('\n'));
+        var w = null;
+        try { w = window.open(url, '_blank'); } catch (e4) { }
+        if (!w) { try { window.location.href = url; } catch (e5) { } }
+        cart = []; cartSave(); cartRefresh(); closeSheet();
+        toast(T('الطلب جاهز في واتساب، ابعته هناك.', 'Your order is ready in WhatsApp - send it there.'));
+      });
+    });
+  }
+
+  cartFab.addEventListener('click', openCart);
+  cartInject();
+  cartRefresh();
 
   /* ================= payment step: cash number + transfer screenshot ================= */
   var CASH = '01023872836';
