@@ -2087,3 +2087,47 @@ html[data-view="cats"][data-cat="mlbb"] .octo-catpanel[data-cat="mlbb"] { displa
 .octo-ml-hero-title{font-weight:800;font-size:16px;line-height:1.25;color:#1a2438}
 .octo-ml-hero-sub{font-size:12px;line-height:1.35;color:rgba(26,36,56,.62)}
 @media(max-width:400px){.octo-ml-hero-img{width:112px}.octo-ml-hero-title{font-size:15px}}
+
+/* ==========================================================================
+   Tidy pass: calm backdrop, one order-button colour, headline first.
+   Appended last so it wins without rewriting the rules above.
+   ========================================================================== */
+main.file-card { --octo-cta: #1d3557; }
+
+/* the poster stays as a hint of the shop's character, not a competitor to the cards */
+main.file-card > .octo-pagebg {
+  opacity: 0.12;
+  filter: blur(9px) saturate(0.45) brightness(1.62) contrast(0.42);
+}
+main.file-card > .octo-dust { opacity: 0.26; }
+
+/* every order button is one brand colour; green stays for real WhatsApp contact */
+.file-button.octo-item-cta,
+.file-button.octo-tile-cta,
+.file-button.octo-account-cta {
+  background: linear-gradient(180deg, var(--octo-cta) 0%, color-mix(in srgb, var(--octo-cta) 80%, #000) 100%);
+  border-color: color-mix(in srgb, var(--octo-cta) 72%, #000);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--octo-cta) 52%, #000), 0 4px 10px -4px color-mix(in srgb, var(--octo-cta) 55%, transparent);
+}
+.file-button.octo-item-cta:active,
+.file-button.octo-tile-cta:active {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--octo-cta) 52%, #000);
+}
+
+/* first screen: the claim is the headline, the section grid comes straight after */
+.octo-head { gap: 8px; }
+.octo-head-logo { width: 48px; height: 48px; border-radius: 12px; }
+.octo-hero-line {
+  margin: 4px 0 0;
+  font-family: var(--ds-font-text);
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--ds-ink);
+}
+.octo-hero-sub { margin: 0; font-size: 13px; line-height: 20px; color: var(--ds-ink-2); }
+@media (max-width: 400px) { .octo-hero-line { font-size: 24px; } }
+
+/* cards that no longer carry a picture: a touch less top padding */
+.octo-item:not(:has(.octo-item-photo)) .octo-item-body { padding-top: 18px; }
