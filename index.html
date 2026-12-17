@@ -225,6 +225,11 @@ html[data-theme="dark"] .octo-cart-line{background:#131b29;border-color:rgba(255
 .octo-cart-total b{font-size:17px;font-variant-numeric:tabular-nums}
 .octo-cart-empty{text-align:center;padding:18px 6px 10px}
 .octo-cart-empty p{margin:0 0 6px;font-size:14px;font-weight:700}
+.octo-2btn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.octo-2btn .octo-send{width:100%;margin:0}
+.octo-add-cart{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 12px;border:1.5px solid rgba(0,0,0,.18);border-radius:14px;background:#fff;color:#2a1a16;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.octo-add-cart:active{transform:scale(.99)}
+html[data-theme="dark"] .octo-add-cart{background:#1b2434;border-color:rgba(255,255,255,.22);color:#e8eef8}
 .octo-catnote{margin:0 0 12px;font-size:12px;font-weight:700;line-height:1.65;color:var(--octo-sheet-ink2)}
 
 /* ============ legal links (terms page) ============ */
@@ -1142,7 +1147,8 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
     }
     html += '<div class="octo-f"><label for="octo-notes">' + T('ملاحظات', 'Notes') + ' (' + T('اختياري', 'optional') + ')</label><textarea id="octo-notes" rows="2" placeholder="' + T('أي تفاصيل تحب تضيفها', 'Anything else the shop should know') + '"></textarea></div>';
     html += '<p class="octo-err" role="alert" hidden></p>';
-    html += '<button type="button" class="octo-send">' + T('تأكيد الطلب', 'Confirm the order') + '</button>';
+    html += '<div class="octo-2btn"><button type="button" class="octo-send octo-buy">' + T('أكد الطلب', 'Buy now') + '</button>'
+      + '<button type="button" class="octo-add-cart">' + T('أضف للسلة', 'Add to cart') + '</button></div>';
     html += '<a class="octo-alt" href="' + d.href + '" target="_blank" rel="noopener noreferrer">' + T('أو اطلب على واتساب من غير ما تكتب بيانات', 'Or order on WhatsApp without entering details') + '</a>';
 
     openSheet(T('أكد طلبك', 'Confirm your order'), html, function () {
@@ -1170,7 +1176,11 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
         err.textContent = msg; err.hidden = false;
         if (box) { box.setAttribute('data-bad', '1'); var inp = box.querySelector('input'); if (inp) { try { inp.focus(); } catch (e) { } } }
       }
-      bodyEl.querySelector('.octo-send').addEventListener('click', function () {
+      bodyEl.querySelector('.octo-add-cart').addEventListener('click', function () {
+        cartAdd(a, null, qty);
+        closeSheet();
+      });
+      bodyEl.querySelector('.octo-buy').addEventListener('click', function () {
         err.hidden = true;
         var vals = {}, boxes = bodyEl.querySelectorAll('.octo-f[data-k]'), bad = null, badShort = null;
         for (var b = 0; b < boxes.length; b++) boxes[b].removeAttribute('data-bad');
@@ -1253,11 +1263,12 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
     };
   }
 
-  function cartAdd(a, btn) {
+  function cartAdd(a, btn, qty) {
     if (!a || a.closest('[aria-disabled="true"]')) return;
+    var add = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
     var it = cartItemFrom(a), found = null, i;
     for (i = 0; i < cart.length; i++) if (cart[i].k === it.k) { found = cart[i]; break; }
-    if (found) { if (found.q < 99) found.q++; } else { cart.push(it); }
+    if (found) { found.q = Math.min(99, found.q + add); } else { it.q = add; cart.push(it); }
     cartSave(); cartRefresh();
     if (btn) {
       btn.setAttribute('data-ok', '1');
