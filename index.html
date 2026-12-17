@@ -877,7 +877,7 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
     rings: { ids: [], opt: [{ k: 'WePlay ID', min: 5, digits: true }] },
     accounts: { ids: [] },
     tribes: { ids: [] },
-    huawei: { ids: [{ k: 'WhatsApp number', min: 8, digits: true, labelAr: 'رقم الواتساب اللي يوصلك عليه الكود', labelEn: 'The WhatsApp number the code goes to', phAr: 'مثال: 01012345678', phEn: 'Example: 01012345678' }] }
+    huawei: { ids: [{ k: 'WhatsApp number', min: 8, digits: true, labelAr: 'رقم الواتساب اللي يوصلك عليه الكود', labelEn: 'WhatsApp number for the code', phAr: 'مثال: 01012345678', phEn: 'Example: 01012345678' }] }
   };
 
   /* where the buyer finds that number, per game */
@@ -1010,7 +1010,7 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
       f = cfg.ids[i];
       var fLab = f.labelAr ? T(f.labelAr, f.labelEn) : f.k;
       var fPh = f.phAr ? ' placeholder="' + T(f.phAr, f.phEn) + '"' : '';
-      html += '<div class="octo-f" data-k="' + f.k + '"><label for="fld' + i + '">' + fLab + '</label>'
+      html += '<div class="octo-f" data-k="' + f.k + '" data-lbl="' + fLab + '"><label for="fld' + i + '">' + fLab + '</label>'
         + '<input id="fld' + i + '" name="fld' + i + '" type="text" inputmode="' + (f.digits ? 'numeric' : 'text') + '" autocomplete="off"' + fPh + ' '
         + (f.digits ? 'pattern="[0-9]*" ' : '') + 'data-min="' + f.min + '" data-digits="' + (f.digits ? '1' : '0') + '" data-req="1">' + idHint(d.cat, f.k) + '</div>';
     }
@@ -1064,8 +1064,9 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
         }
         if (bad || badShort) {
           var box2 = bad || badShort, key2 = box2.getAttribute('data-k'), inp2 = box2.querySelector('input');
-          if (bad) fail(T('اكتب ' + key2 + ' الأول قبل ما تبعت الطلب.', 'Enter the ' + key2 + ' before sending.'), box2);
-          else fail(T('الـ ' + key2 + ' مش مكتمل، لازم ' + inp2.getAttribute('data-min') + ' أرقام على الأقل.', 'The ' + key2 + ' looks incomplete - at least ' + inp2.getAttribute('data-min') + ' characters.'), box2);
+          var lbl2 = box2.getAttribute('data-lbl') || key2;
+          if (bad) fail(T('اكتب ' + lbl2 + ' الأول قبل ما تبعت الطلب.', 'Enter the ' + lbl2 + ' before sending.'), box2);
+          else fail(T(lbl2 + ' ناقص، لازم ' + inp2.getAttribute('data-min') + ' أرقام على الأقل.', lbl2 + ' looks incomplete - at least ' + inp2.getAttribute('data-min') + ' characters.'), box2);
           return;
         }
         var notes = (bodyEl.querySelector('#octo-notes').value || '').trim();
