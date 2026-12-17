@@ -144,6 +144,9 @@ main.file-card>.octo-gear svg{width:21px;height:21px;display:block}
 .octo-copy[data-ok="0"]{background:#b23c22}
 .octo-payhint{margin:9px 0 0;font-size:11.5px;line-height:1.5;color:var(--octo-sheet-ink2)}
 .octo-paynote{margin:8px 0 0;font-size:11.5px;font-weight:700;line-height:1.55;color:#d0492f}
+.octo-payworld{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--ds-hairline,rgba(0,0,0,.1));font-size:12px;font-weight:700;line-height:1.6;color:var(--octo-sheet-ink2)}
+.octo-payworld a{color:var(--octo-sheet-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.octo-payworld bdi{unicode-bidi:isolate}
 .octo-paynote[hidden]{display:none}
 .octo-paysteps{margin:0 0 12px;padding:11px 12px;border:1px solid var(--ds-hairline,rgba(0,0,0,.1));border-radius:14px;background:var(--octo-input)}
 .octo-paysteps ol{margin:0;padding:0;list-style:none;counter-reset:octostep}
@@ -1097,6 +1100,7 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
       + '<p class="octo-payeta">' + T('الشحن بيوصلك في خلال ٢ لـ ١٠ دقايق من بعد التحويل', 'Your top-up arrives within 2 to 10 minutes of the transfer') + '</p>'
       + '<p class="octo-paynote" hidden></p>'
       + '<p class="octo-payhint">' + T('اتأكد إن اسم المستلم ' + CASH_HOLDER + ' قبل ما تأكد التحويل.', 'Check the receiver name is ' + CASH_HOLDER_EN + ' before you confirm the transfer.') + '</p>'
+      + '<p class="octo-payworld">' + T('لو انت من بره مصر، كلّمنا على واتساب على ', 'Outside Egypt? Message us on WhatsApp on ') + '<a href="https://wa.me/201023872836" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">' + CASH + '</bdi></a>' + T(' ونقولك طريقة التحويل.', ' and we will tell you how to pay.') + '</p>'
       + '</div>'
       + '<a class="octo-legal-link octo-pay-legal" href="terms.html' + (L ? '?lang=en' : '') + '" target="_blank" rel="noopener noreferrer">' + T('اقرأ شروط الطلب والاسترجاع قبل ما تحوّل', 'Read the order and refund terms before you transfer') + '</a>'
       + '<div class="octo-paysteps"><ol>'
