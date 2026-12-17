@@ -2132,7 +2132,16 @@ main.file-card > .octo-dust { opacity: 0.26; }
 /* cards that no longer carry a picture: a touch less top padding */
 .octo-item:not(:has(.octo-item-photo)) .octo-item-body { padding-top: 18px; }
 /* tidy: the winter keyframes own opacity and filter, so switch them off */
-main.file-card>.octo-pagebg{animation:none;transform:none;opacity:.1;filter:blur(10px) saturate(.4) brightness(1.72) contrast(.4)}
+/* background restore: the owner wants the poster art to read again.
+   Clearer art, a light blur so prices and body text keep their edge, and a
+   whisper of the winter wash instead of the milky veil it was. */
+main.file-card > .octo-pagebg {
+  animation: none;
+  transform: none;
+  opacity: 0.44;
+  filter: blur(3px) saturate(0.78) brightness(1.06) contrast(0.9);
+}
+main.file-card > .octo-pagebg::after { opacity: 0.18; }
 .octo-head{align-items:stretch}
 .octo-head-logo{align-self:flex-start}
 .octo-hero-line,.octo-hero-sub{width:100%}
