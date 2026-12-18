@@ -509,7 +509,7 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
       <div class="octo-tile octo-hw-row"><span class="octo-hw-price octo-shop-price"><bdi dir="ltr">2,800</bdi> <small>جنيه</small></span><span class="octo-hw-name octo-tile-name">جوجل بلاي أمريكي <bdi dir="ltr">50$</bdi></span><img class="octo-hw-art" src="gplay-us.jpg" alt="" width="400" height="400" loading="lazy"><a class="octo-hw-hit octo-item-cta" href="https://wa.me/201023872836?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D8%A7%D8%B1%D8%AA%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A8%D9%84%D8%A7%D9%8A%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%2050%24" target="_blank" rel="noopener noreferrer" aria-label="اطلب كارت جوجل بلاي أمريكي 50$"><span class="octo-sr-only">اطلب على واتساب</span></a></div>
       <div class="octo-tile octo-hw-row"><span class="octo-hw-price octo-shop-price"><bdi dir="ltr">5,520</bdi> <small>جنيه</small></span><span class="octo-hw-name octo-tile-name">جوجل بلاي أمريكي <bdi dir="ltr">100$</bdi></span><img class="octo-hw-art" src="gplay-us.jpg" alt="" width="400" height="400" loading="lazy"><a class="octo-hw-hit octo-item-cta" href="https://wa.me/201023872836?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D8%A7%D8%B1%D8%AA%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A8%D9%84%D8%A7%D9%8A%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%20100%24" target="_blank" rel="noopener noreferrer" aria-label="اطلب كارت جوجل بلاي أمريكي 100$"><span class="octo-sr-only">اطلب على واتساب</span></a></div>
     </div>
-    <p class="octo-hint octo-hint-id octo-hw-warn">الكارت ده بيشتغل على حساب جوجل بلاي أمريكي بس. لو حسابك في مصر أو أي بلد تاني الكود مش هيتقبل.</p>
+    <p class="octo-hint octo-hint-id octo-hw-warn">لازم يكون عندك حساب Google Play أمريكي، ولازم تكون موجود في الولايات المتحدة وقت استرداد الكارت.</p>
   </div>
   <div class="octo-catpanel" data-cat="itunesus">
     <h2 class="octo-hw-title">كروت آيتونز أمريكي</h2>
@@ -753,7 +753,7 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
     'اطلب كارت آيتونز أمريكي 50$': 'Order iTunes US 50$ card',
     'اطلب كارت آيتونز أمريكي 100$': 'Order iTunes US 100$ card',
     'جوجل بلاي أمريكي': 'Google Play US',
-    'الكارت ده بيشتغل على حساب جوجل بلاي أمريكي بس. لو حسابك في مصر أو أي بلد تاني الكود مش هيتقبل.': 'This card only works on a US Google Play account. Codes will not redeem on an account from Egypt or any other country.',
+    'لازم يكون عندك حساب Google Play أمريكي، ولازم تكون موجود في الولايات المتحدة وقت استرداد الكارت.': 'You need a US Google Play account and must be physically in the United States to redeem this card.',
     'اطلب كارت جوجل بلاي أمريكي 5$': 'Order Google Play US 5$ card',
     'اطلب كارت جوجل بلاي أمريكي 15$': 'Order Google Play US 15$ card',
     'اطلب كارت جوجل بلاي أمريكي 50$': 'Order Google Play US 50$ card',
@@ -1045,8 +1045,8 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
       en: 'This is a code, not a top-up on an account. No player ID needed, and the code is sent to you on WhatsApp at the number you enter below.'
     },
     googleplayus: {
-      ar: 'ده كود، مش شحن على حساب. مفيش آي دي مطلوب، والكود بيوصلك على واتساب على الرقم اللي هتكتبه تحت. الكارت بيشتغل على حساب جوجل بلاي أمريكي بس.',
-      en: 'This is a code, not a top-up on an account. No player ID needed, and the code is sent to you on WhatsApp at the number you enter below. The card only works on a US Google Play account.'
+      ar: 'ده كود، مش شحن على حساب. مفيش آي دي مطلوب، والكود بيوصلك على واتساب على الرقم اللي هتكتبه تحت. لازم يكون عندك حساب Google Play أمريكي، ولازم تكون موجود في الولايات المتحدة وقت استرداد الكارت.',
+      en: 'This is a code, not a top-up on an account. No player ID needed, and the code is sent to you on WhatsApp at the number you enter below. You need a US Google Play account and must be physically in the United States to redeem this card.'
     }
 ,
     itunesus: {
@@ -1366,6 +1366,9 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
         + '<button type="button" class="octo-cart-del" data-del="1" aria-label="' + T('امسح من السلة', 'Remove') + '">&times;</button></div></div>';
     }
     html += '</div>';
+    if (cart.some(function (it) { return it.cat === 'googleplayus'; })) {
+      html += '<p class="octo-catnote">' + T('لازم يكون عندك حساب Google Play أمريكي، ولازم تكون موجود في الولايات المتحدة وقت استرداد الكارت.', 'You need a US Google Play account and must be physically in the United States to redeem this card.') + '</p>';
+    }
     html += '<div class="octo-cart-total"><span>' + T('الإجمالي', 'Total') + '</span><b>' + fmt(cartSum()) + (L ? ' EGP' : ' جنيه') + '</b></div>';
     var waLbl = T('رقم الواتساب اللي يوصلك عليه الكود', 'WhatsApp number for the code');
     html += '<div class="octo-f" data-k="WhatsApp number" data-lbl="' + waLbl + '"><label for="cart-wa">' + waLbl + '</label>'
@@ -1715,4 +1718,4 @@ html[data-lang="en"] .file-group>.octo-steps{padding-inline-start:calc(16px + 1.
 
 </script>
 </body>
-</html>
+  </html>
